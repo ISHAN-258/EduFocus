@@ -65,7 +65,9 @@
             border-radius: 50%;
             z-index: -1;
         }
-    </style>
+    @media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body class="antialiased">
 
@@ -212,8 +214,8 @@
             </div>
             <p class="text-slate-500 text-sm">© 2024 EduFocus AI. Built for the future of education.</p>
             <div class="flex gap-6">
-                <a href="#" class="text-slate-400 hover:text-white"><i data-lucide="twitter" class="w-5 h-5"></i></a>
-                <a href="#" class="text-slate-400 hover:text-white"><i data-lucide="github" class="w-5 h-5"></i></a>
+                <a href="#" aria-label="Twitter" class="text-slate-400 hover:text-white"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                <a href="#" aria-label="GitHub" class="text-slate-400 hover:text-white"><i data-lucide="github" class="w-5 h-5"></i></a>
             </div>
         </div>
     </footer>

@@ -85,7 +85,9 @@
         .status-badge {
             transition: all 0.3s ease;
         }
-    </style>
+    @media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body class="antialiased min-h-screen">
 
