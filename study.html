@@ -17,19 +17,8 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
+    <link rel="stylesheet" href="site.css">
     <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #020617;
-            color: #f8fafc;
-        }
-
-        .glass-panel {
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
         /* Simulated Camera HUD */
         .camera-container {
             position: relative;
@@ -91,9 +80,7 @@
         .status-badge {
             transition: all 0.3s ease;
         }
-    @media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}
-@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style>
+    </style>
 </head>
 <body class="antialiased min-h-screen">
 
@@ -116,6 +103,7 @@
             </div>
         </div>
     </nav>
+    <p class="demo-note">Demo: the timer is real. Focus, posture and phone alerts are random, and no camera is used.</p>
 
     <main class="max-w-7xl mx-auto px-6 py-12">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -134,7 +122,7 @@
                     <div class="absolute top-8 left-10 z-20 flex gap-4">
                         <div class="glass-panel px-4 py-2 rounded-xl border border-sky-500/30 flex items-center gap-2">
                             <span class="w-2 h-2 bg-sky-500 rounded-full animate-pulse"></span>
-                            <span class="text-[10px] font-bold uppercase tracking-widest text-sky-400">System Live</span>
+                            <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Demo readings</span>
                         </div>
                     </div>
 
@@ -152,7 +140,7 @@
                     <!-- Simulated Video Background -->
                     <div class="w-full h-full flex flex-col items-center justify-center text-slate-700">
                         <i data-lucide="video-off" class="w-20 h-20 mb-4 opacity-20"></i>
-                        <p class="text-sm font-medium opacity-40">AI SENSOR STREAM ACTIVE</p>
+                        <p class="text-sm font-medium opacity-40">No camera in this demo</p>
                     </div>
                 </div>
 
@@ -193,7 +181,7 @@
 
                 <!-- Live Insight Card -->
                 <div class="glass-panel p-8 rounded-[2rem]">
-                    <h4 class="text-sm font-bold uppercase tracking-widest text-slate-400 mb-6">AI Insights</h4>
+                    <h4 class="text-sm font-bold uppercase tracking-widest text-slate-400 mb-6">Sample insights</h4>
                     <div class="space-y-6">
                         <div class="flex justify-between items-center">
                             <span class="text-sm">Attention Span</span>
@@ -223,15 +211,15 @@
                 <i data-lucide="award" class="w-10 h-10"></i>
             </div>
             <h2 class="text-3xl font-bold mb-2">Great Session!</h2>
-            <p class="text-slate-400 mb-8">Your focus consistency is improving. Here's your report:</p>
+            <p class="text-slate-400 mb-8">You studied for <span id="studied">0 min</span>. The two scores below are samples.</p>
             
             <div class="grid grid-cols-2 gap-4 mb-8 text-left">
                 <div class="bg-slate-900/50 p-4 rounded-2xl">
-                    <p class="text-[10px] uppercase font-bold text-slate-500">Focus Score</p>
+                    <p class="text-xs uppercase font-bold text-slate-500">Focus (sample)</p>
                     <p class="text-xl font-bold text-sky-400">92%</p>
                 </div>
                 <div class="bg-slate-900/50 p-4 rounded-2xl">
-                    <p class="text-[10px] uppercase font-bold text-slate-500">Posture</p>
+                    <p class="text-xs uppercase font-bold text-slate-500">Posture (sample)</p>
                     <p class="text-xl font-bold text-emerald-400">Excellent</p>
                 </div>
             </div>
@@ -267,7 +255,7 @@
                 if (state.seconds <= 0) stopSession();
             }, 1000);
 
-            // Start AI Simulation Logic
+            // Random demo readings
             state.aiInterval = setInterval(simulateAI, 4000);
         }
 
@@ -276,6 +264,7 @@
             clearInterval(state.aiInterval);
             state.isRunning = false;
             
+            document.getElementById('studied').textContent = Math.round((1500 - state.seconds) / 60) + ' min';
             // Show Modal
             document.getElementById('summaryModal').style.display = 'flex';
             gsap.from("#summaryModal > div", { scale: 0.9, opacity: 0, duration: 0.4, ease: "back.out" });
@@ -307,11 +296,11 @@
 
             // Trigger Warnings
             if (p !== "Perfect") {
-                showWarning("Posture Alert", "Sit straight to maintain focus.", "accessibility");
+                showWarning("Demo: posture alert", "Sit straight to maintain focus.", "accessibility");
             } else if (Math.random() < 0.2) {
                 state.distractions++;
                 document.getElementById('distDisplay').innerText = state.distractions;
-                showWarning("Phone Detected!", "Keep your phone away, warrior.", "smartphone-off");
+                showWarning("Demo: phone alert", "Keep your phone away, warrior.", "smartphone-off");
             }
         }
 

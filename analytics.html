@@ -23,17 +23,9 @@
     <!-- GSAP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
+    <link rel="stylesheet" href="site.css">
     <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #020617;
-            color: #f8fafc;
-        }
-
         .glass-card {
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
             transition: transform 0.3s ease, border-color 0.3s ease;
         }
 
@@ -63,9 +55,7 @@
             background: #38bdf8;
             border-radius: 0 4px 4px 0;
         }
-    @media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}
-@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style>
+    </style>
 </head>
 <body class="antialiased min-h-screen">
 
@@ -88,6 +78,7 @@
             </div>
         </div>
     </nav>
+    <p class="demo-note">Demo: every number and chart on this page is a sample, not your data.</p>
 
     <main class="max-w-7xl mx-auto px-6 py-12">
         
@@ -191,7 +182,7 @@
 
         <!-- Bottom Insights -->
         <div class="mt-10 glass-card p-8 rounded-[2.5rem] border border-sky-500/20">
-            <h4 class="text-xl font-bold mb-4">AI Recommendation 🤖</h4>
+            <h4 class="text-xl font-bold mb-4">Sample recommendation</h4>
             <p class="text-slate-300 leading-relaxed max-w-4xl">
                 Your focus peaks between <span class="text-sky-400 font-bold">10:00 AM and 12:30 PM</span>. You tend to slouch more during afternoon sessions. We recommend a standing desk adjustment or a 5-minute stretching break every 45 minutes to maintain your posture score above 85%.
             </p>

@@ -21,19 +21,8 @@
     <!-- GSAP Animations -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
+    <link rel="stylesheet" href="site.css">
     <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #020617;
-            color: #f8fafc;
-        }
-
-        .glass-card {
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
         .profile-gradient {
             background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
         }
@@ -55,9 +44,7 @@
         .input-pill:focus {
             box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3);
         }
-    @media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}
-@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style>
+    </style>
 </head>
 <body class="antialiased min-h-screen">
 
@@ -80,6 +67,7 @@
             </div>
         </div>
     </nav>
+    <p class="demo-note">Demo: the level, streak, hours and badges are random samples. Your goals are real and stay in this browser.</p>
 
     <main class="max-w-5xl mx-auto px-6 py-12">
         
@@ -98,8 +86,8 @@
                     <h1 class="text-4xl font-extrabold tracking-tight">Ishan <span class="text-sky-500 text-xl font-medium">🚀</span></h1>
                     <p class="text-slate-400 mt-1 italic">"The dream is free, the hustle is sold separately."</p>
                     <div class="flex gap-3 mt-4">
-                        <span class="px-3 py-1 bg-sky-500/10 text-sky-400 text-[10px] font-bold uppercase tracking-widest rounded-full border border-sky-500/20">Focus Master Lv.12</span>
-                        <span class="px-3 py-1 bg-amber-500/10 text-amber-400 text-[10px] font-bold uppercase tracking-widest rounded-full border border-amber-500/20">Pro Student</span>
+                        <span class="px-3 py-1 bg-sky-500/10 text-sky-400 text-xs font-bold uppercase tracking-widest rounded-full border border-sky-500/20">Focus Master Lv.12</span>
+                        <span class="px-3 py-1 bg-amber-500/10 text-amber-400 text-xs font-bold uppercase tracking-widest rounded-full border border-amber-500/20">Pro Student</span>
                     </div>
                 </div>
             </div>
@@ -201,11 +189,12 @@
                 const li = document.createElement("li");
                 li.className = "flex items-center justify-between p-4 bg-slate-900/40 rounded-2xl border border-white/5 group hover:border-sky-500/30 transition-all";
                 li.innerHTML = `
-                    <span class="text-sm text-slate-300">${goal}</span>
+                    <span class="text-sm text-slate-300"></span>
                     <button aria-label="Delete goal" onclick="deleteGoal(${index})" class="text-slate-600 hover:text-rose-500 opacity-0 group-hover:opacity-100 transition-all">
                         <i data-lucide="x-circle" class="w-4 h-4"></i>
                     </button>
                 `;
+                li.querySelector('span').textContent = goal;   // as text, so typed HTML is never run
                 list.appendChild(li);
             });
             lucide.createIcons();

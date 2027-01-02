@@ -21,18 +21,9 @@
     <!-- GSAP Animations -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
+    <link rel="stylesheet" href="site.css">
     <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #020617;
-            color: #f8fafc;
-            min-height: screen;
-        }
-
         .glass-card {
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
@@ -85,9 +76,7 @@
         .empty-state {
             display: none;
         }
-    @media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}
-@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style>
+    </style>
 </head>
 <body class="antialiased">
 
@@ -122,7 +111,7 @@
                 </div>
                 <div class="text-right">
                     <span id="progress-percent" class="text-2xl font-bold text-sky-400">0%</span>
-                    <p class="text-[10px] uppercase font-bold tracking-widest text-slate-500">Daily Completion</p>
+                    <p class="text-xs uppercase font-bold tracking-widest text-slate-500">Daily Completion</p>
                 </div>
             </div>
             <div class="w-full h-3 bg-slate-800/50 rounded-full overflow-hidden border border-white/5">
@@ -204,7 +193,7 @@
                 li.innerHTML = `
                     <div class="flex items-center gap-5">
                         <input type="checkbox" class="custom-checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask(${index})">
-                        <span class="font-medium text-slate-200 ${task.done ? 'task-done' : ''}">${task.text}</span>
+                        <span class="font-medium text-slate-200 ${task.done ? 'task-done' : ''}"></span>
                     </div>
 
                     <div class="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -214,6 +203,7 @@
                     </div>
                 `;
 
+                li.querySelector('span').textContent = task.text;   // as text, so typed HTML is never run
                 list.appendChild(li);
             });
 
